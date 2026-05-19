@@ -1,0 +1,140 @@
+BÖLÜM III
+
+YÖNTEM
+
+Bu bölümde araştırmanın yürütülme biçimi, kullanılan araçlar, veri toplama ve analiz süreçleri ile geliştirilen yazılım sisteminin teknik mimarisi ayrıntılı olarak açıklanmaktadır. Yöntem bölümünün amacı yalnızca “ne yapıldığını” listelemek değil, tasarım kararlarının bilimsel ve mühendislik gerekçelerini okuyucuya aktarmaktır. Bulut maliyeti yönetimi doğası gereği hem operasyonel (API, veri hacmi, gecikme) hem de organizasyonel (paydaş dilleri, güven) boyutlar içerdiğinden, yöntem anlatımı teknik mimari ile değerlendirme stratejisini birlikte ele alır.
+
+Tarihsel olarak bilgi sistemleri araştırmalarında “artefakt üretimi” uzun süre ikinci planda kalmış; Hevner ve arkadaşlarının çerçevesi ise somut sistem geliştirmeyi meşru ve ölçülebilir bir bilimsel çıktı haline getirmiştir. Bugün kurumsal yazılım projelerinde benzer şekilde “çalışan prototip” beklentisi güçlenmiştir. Bu çalışmada da yöntem, yalnız kuramsal tartışma değil, üretilen sistemin test ortamında gözlemlenebilir davranışlarıyla desteklenir. Gelecekte benzer çalışmalarda çoklu bulut, daha geniş kaynak ailesi ve otonom eylem politikaları gibi genişlemeler beklenebilir; mevcut tez kapsamı bilinçli biçimde AWS ve seçilmiş servislerle sınırlandırılmıştır.
+
+Değerlendirme tasarımı açısından yöntem, yalnız “çalışıyor” demekle yetinmez: kural çıktıları ile model çıktıları ayrıştırılarak hata kaynağı izlenebilir hale getirilir. Bu ayrım, DSR’nin “artefaktı sınamak” yükümlülüğünün bir parçasıdır; aksi halde iyileştirme önerileri hangi bileşenden geldiği belirsiz kalır ve bilimsel ilerleme zorlaşır.
+
+
+3.1. Araştırmanın modeli
+
+Bu çalışmada Tasarım Bilimi Araştırması (Design Science Research, DSR) modeli benimsenmiştir. Hevner ve arkadaşlarının 2004’te sistemleştirdiği bu yaklaşım, bilgi sistemleri alanında gerçek dünya problemlerine yönelik yenilikçi teknolojik çözümler—yani eserler (artefacts)—geliştirmeyi ve bu eserlerin etkinliğini değerlendirmeyi amaçlar (Hevner ve diğerleri, 2004). DSR’nin geleneksel pozitivist araştırmadan farkı, “hipotezi doğrulamak” kadar “faydalı bir şey inşa edip onu ortam içinde sınamak” sürecini merkeze almasıdır.
+
+Bu çalışmadaki DSR uygulanışı üç ana aşamada özetlenebilir. Birinci aşamada bulut maliyeti karmaşıklığı problemi tanımlanmış, mevcut çözümlerin (yerleşik paneller, kural tabanlı FinOps araçları) yetersiz kaldığı noktalar analiz edilmiştir. İkinci aşamada FinOps ilkeleri ile yapay zekâ destekli yorum katmanını birleştiren yazılım sistemi tasarlanmış; mimari kararlar tekrarlanabilirlik, asenkron ölçeklenebilirlik ve veri modeli esnekliği üzerinden gerekçelendirilmiştir. Üçüncü aşamada sistem gerçekçi bir test ortamında çalıştırılmış; kural tabanlı tespit, model önerilerinin doğruluğu, tahmin modülü sapmaları ve kullanıcı deneyimi ölçütleriyle etkinlik değerlendirilmiştir.
+
+FinOps AI Optimizer mimarisi katmanlı ve servis odaklı düşünüldüğünde üç ana bileşende toplanır: iş mantığı ile AWS ve yapay zekâ entegrasyonlarını üstlenen FastAPI tabanlı arka uç; kullanıcı etkileşimini yürüten Streamlit tabanlı ön yüz; kalıcı kayıtları tutan PostgreSQL veritabanı. Ön yüz ile arka uç REST API üzerinden haberleşir; arka uç okuma-yazma işlemlerini veritabanı üzerinden yürütür. Bu ayrım, arayüzün sık değişen deney ihtiyaçlarından iş mantığını ayırır ve güvenlik açısından da (anahtarların ön yüzde tutulmaması gibi) daha kontrollü bir yüzey sunar.
+
+Docker Compose ile servislerin tek dosyada orkestrasyonu, yöntem olarak “tekrarlanabilir çalıştırma” ilkesini destekler. Tarihsel olarak bilgisayar biliminde konteynerleşme, bağımlılık cehennemini azaltmak için yaygınlaşmıştır; bulut maliyeti araştırmasında ise konteynerler ayrıca “aynı deneyi farklı makinede yeniden kurma” kolaylığı sağlar. Gelecekte Kubernetes gibi daha ağır orkestrasyon katmanları eklenebilir; ancak tez kapsamında Compose, geliştirme ve gösterim için yeterli soyutlama seviyesini sunar.
+
+Mimari açıdan REST ayrımı, ön yüzün Streamlit gibi hızlı prototipleme araçlarıyla değişmesine izin verirken arka uç sözleşmesinin (endpoint ve şema) stabil kalmasını kolaylaştırır. Bu “ince istemci, kalın sunucu” dengesi, ürünleşme yolunda API’nin birincil sözleşme haline gelmesini destekler. Güvenlik pratiğinde API anahtarlarının ve bulut kimlik bilgilerinin arka uçta tutulması, istemci tarafı sızıntı riskini azaltır; fakat üretimde ağ segmentasyonu ve sırların kasa yönetimi yine zorunludur.
+
+
+Sistemde kullanılan teknolojiler ve görevleri
+
+Sistem yığını tek bir dil ekosisteminde tutularak entegrasyon maliyeti düşürülmüştür. Arka uç API katmanında FastAPI ve Uvicorn, Python 3.12 üzerinde çalışır; bu katman REST uçları, iş kuralları ve asenkron veri işlemeyi üstlenir. Kalıcı veri tarafında SQLAlchemy AsyncIO ve asyncpg (2.0+) ile tam asenkron ORM erişimi sağlanır; şema evrimi Alembic (1.13+) ile sürümlenir. İstek/yanıt doğrulaması Pydantic (2.0+) ile yapılır; bu üçlü (FastAPI + SQLAlchemy async + Pydantic) modern Python servislerinde yaygın bir kombinasyondur.
+
+AWS tarafında Boto3 (1.34+) resmi SDK olarak envanter ve maliyet sorgularını programatikleştirir. Yapay zekâ entegrasyonu google-generativeai (0.8+) üzerinden Gemini API’ye bağlanır; hem yapılandırılmış öneri üretimi hem sohbet senaryoları bu istemci ile yürütülür. Ön yüz Streamlit (1.38+) ile kurulur; Plotly (5.22+) etkileşimli grafikler için kullanılır. PostgreSQL 16 ilişkisel depolama ve JSONB ile heterojen kaynak ayrıntılarını esnek saklamayı mümkün kılar. Docker ve Docker Compose (24+) dağıtımı standartlaştırır. Pandas (2.2+) dönüşüm ve analiz hattında yer alır. Ön yüz–arka uç iletişiminde httpx (0.27+) gibi asenkron HTTP istemcisi tercih edilir.
+
+Bu yığının günümüz pratiğindeki anlamı şudur: veri çekme ve model çağrıları ağ gecikmesine duyarlıdır; asenkron mimari bu gecikmede sunucunun bloklanmamasını hedefler. Gelecekte aynı çekirdek farklı ön yüzlerle (örneğin kurumsal SSO entegre web arayüzü) genişletilebilir; ancak tez kapsamında Streamlit hızlı iterasyon ve tek dilde tam yığın avantajı sağlar.
+
+Teknoloji seçiminin tarihsel boyutu da vardır: on yıl önce benzer bir sistem için farklı dil ve çerçeve kombinasyonları tercih edilebilirdi; bugün Python ekosisteminin veri mühendisliği ve yapay zekâ kütüphaneleriyle yakınlığı, entegrasyon maliyetini düşüren baskın bir faktördür. PostgreSQL’in JSONB desteği ise “her kaynak türü için ayrı tablo” karmaşasına düşmeden esnek şema izni verir; bu da envanter modelinin evrimini hızlandırır. Alembic ile migrasyon, prototipten üretime geçişte şema sürümünün takip edilebilir olmasını sağlar; aksi halde veri tabanı ile kod arasında sessiz uyumsuzluk birikir.
+
+
+3.2. Evren ve örneklem
+
+Araştırmanın evreni, Amazon Web Services platformunu kullanan kurumsal bulut altyapılarıdır. Bu evren çok geniştir; örneklem stratejisi bu yüzden iki kanallı tasarlanmıştır.
+
+Birinci veri kümesi, gerçek bir AWS hesabına bağlanarak elde edilen canlı envanter ve maliyet kayıtlarından oluşur. Bu kümenin amacı, sistemin üretim benzeri API gerçekliğinde çalışabilirliğini göstermektir: kimlik doğrulama, izinler, bölgesel farklılıklar ve gerçek fatura kalemleri gibi “gerçek dünya sürtünmesi” yalnız simülasyonla tam yakalanamaz.
+
+İkinci veri kümesi, sunum ve kapsamlı test için üretilen dummy veridir. Bu set; beş EC2 örneği, üç S3 kovası, iki RDS veritabanı ve altı EBS birimi ile bu kaynaklara ilişkin yaklaşık doksan günlük günlük maliyet zaman serisini içerir. Dummy veri, hafta sonu düşüşü, rastgele dalgalanma ve farklı fiyatlama davranışlarını taklit edecek şekilde kurgulanmıştır. Bu yaklaşımın metodolojik gerekçesi, deneyin tekrarlanabilirliği ve gizlilik riskinin azaltılmasıdır; ancak genelleme iddiası açısından sınırlılık da burada başlar: dummy, gerçek kurumsal politikaların, organizasyonel dinamiklerin ve beklenmedik olayların tamamını temsil etmez.
+
+Bugünün bulut araştırmalarında sık görülen ikilem şudur: gerçek veri paylaşımı zordur, simülasyon ise gerçekliği eksik bırakabilir. Bu çalışma iki kanalı birlikte kullanarak bu ikilemi kısmen dengeler. Gelecekte daha geniş örneklem için çoklu hesap ve çoklu bölge verisiyle çalışmak, bulguların dış geçerliliğini artıracaktır.
+
+Örneklem ayrıca “hangi sorulara yanıt verilebileceği” ile sınırlıdır: örneğin yalnız EC2/S3/RDS/EBS odaklı envanter, Lambda tabanlı sunucusuz maliyet dinamiklerini doğrudan kapsamaz. Bu sınırlılık, bulguların yorumlanmasında açıkça belirtilmelidir; aksi halde okuyucu sistemi tüm AWS ekonomisini temsil ediyormuş gibi okuyabilir. İkinci olarak, canlı veri kümesi üzerindeki sonuçlar hesabın olgunluğuna (etiketleme, yaşam döngüsü disiplini) bağlıdır; aynı yazılım farklı olgunluktaki hesaplarda farklı “israf profili” üretebilir.
+
+
+3.3. Veri toplama araçları
+
+Veri toplama süreci esas olarak iki AWS aracı üzerinden yürütülür; yapay zekâ tarafında üçüncü bir arayüz devreye girer.
+
+Birinci araç Boto3’tür. EC2 için describe_instances örnek kimliği, tip, durum, bölge, VPC ve platform gibi alanları döndürür. S3 için list_buckets temel meta veriyi sağlar; boyut ve nesne sayısı gibi ölçümler CloudWatch metrikleriyle tamamlanarak maliyetle ilişkili sinyaller güçlenir. RDS için describe_db_instances motor, sınıf, depolama ve Multi-AZ gibi ayrıntıları verir. EBS için describe_volumes disk tipi, kapasite, IOPS ve bağlantı bilgisini sunar. Bu çağrıların ortak özelliği programatik tekrarlanabilirliktir; insanın konsolda tıklamasına indirgenmez.
+
+İkinci araç AWS Cost Explorer API’dır. get_cost_and_usage benzeri sorgularla servis bazında günlük maliyet satırları çekilebilir. Maliyet verisi, envanterden farklı bir “gerçeklik” sunar: aynı kaynak farklı faturalama kalemlerine dağılmış olabilir; bu nedenle iki kaynağın birlikte yorumlanması FinOps analizinde standarttır.
+
+Üçüncü bileşen Google Gemini API’dır; envanter toplayıcı değil, yorum ve öneri üreticidir. Veritabanından derlenen özet JSON olarak modele iletilir; model yapılandırılmış tasarruf önerileri ve sohbet yanıtları üretir. Böylece altyapı verisi ile dil tabanlı anlatım katmanı birleşir.
+
+Tarihsel olarak maliyet görünürlüğü önce statik raporlarda, sonra API’lerde, şimdi ise kısmen otomatik yorum katmanlarında evrilmiştir. Gelecekte bu yorum katmanının politika motorları ve onay iş akışlarıyla sıkı bağlanması beklenir.
+
+API sınırları ve kota yönetimi de yöntemin pratik parçasıdır: yoğun taramalarda throttling ve geçici hatalar oluşabilir; sağlam bir uygulama yeniden deneme, üstel geri çekilme ve kısmi başarı senaryolarını ele alır. Cost Explorer sorgularında tarih aralığı ve granülarite seçimi, hem maliyet hem performans açısından kritiktir; çok ince granülarite uzun süreli geçmişte veri hacmini şişirebilir. Bu nedenle yöntem, “tüm zamanı tek seferde çek” yerine kontrollü pencerelerle çalışmayı destekleyecek şekilde düşünülmüştür.
+
+
+3.4. Verilerin toplanması ve normalleştirilmesi
+
+Veri toplama FastAPI arka uçta asenkron servis katmanlarıyla yürütülür. AWS çağrıları ağ gecikmesine duyarlıdır; bloklayıcı senkron modelde eşzamanlı kullanıcı istekleri birikirken, asenkron model olay döngüsünde beklemeyi daha verimli yönetmeyi hedefler.
+
+Uçtan uca akış: kullanıcı Streamlit üzerinden veri çekme eylemini başlatır; ön yüz arka uca HTTP POST gönderir. Arka uç Boto3 ile EC2, S3, RDS ve EBS için sıralı veya kontrollü eşzamanlı sorgular yürütür. Ham yanıtlar ortak şemaya normalleştirilerek tek tip kayıt yapısına dönüştürülür. Standardize edilmiş kayıtlar ile Cost Explorer maliyet satırları PostgreSQL’e yazılır.
+
+Kalıcı model dört ana tablo üzerindedir. resources envanteri tutar; JSONB alanı türe özgü ayrıntıları esnek saklar. cost_records servis adı, tutar, para birimi, dönem ve granülarite ile maliyet zaman serisini barındırır. ai_analyses çalıştırma özetini, model bilgisini ve önerileri JSONB altında saklayarak şema evrimine izin verir. chat_messages oturum, rol ve içerikle sohbeti tutar.
+
+data_source alanı kaydın aws_live mi dummy_seed mi olduğunu ayırt eder; bu ayrım metodolojik olarak önemlidir çünkü iki dünyanın sonuçları raporda karışmamalıdır. resources ile cost_records arasındaki ilişki her zaman tek bir yabancı anahtarla zorlanmaz; pratikte ortak tanımlayıcılar ve iş kuralları üzerinden dolaylı eşleştirme yapılır. JSONB yaklaşımı, öneri şemasının versiyonlanması ve yeni alanların eklenmesi için esneklik sağlar.
+
+Gelecekte daha sıkı ilişkisel modelleme veya ayrı “fatura satırı” tabloları eklenebilir; mevcut tasarım prototip hızını ve esnekliği önceliklendirir.
+
+Normalleştirme adımının kalitesi, downstream analizin kalitesini belirler: aynı EC2 yanıtı farklı bölgelerde farklı alan kombinasyonlarıyla gelebilir; şema dönüştürücü bu varyasyonları tek tip modele indirger. Eksik alanlar için anlamlı varsayılanlar veya “bilinmiyor” işaretleri kullanılması, modelin halüsinasyonunu azaltmaya yardımcı olur çünkü LLM’e gönderilen JSON’da belirsizlik kasıtlı biçimde temsil edilebilir. Veri kalitesi ölçütleri (boş kayıt oranı, son senkron zamanı) gelecekte panolara eklenebilir.
+
+
+3.5. Verilerin analizi
+
+Analiz motoru iki katmanlıdır. Birinci katman deterministik kural tabanlı israf tespitidir: önceden tanımlı kurallarla kaynaklar taranır. Örneğin EC2 durumu stopped iken ilişkili EBS maliyeti sürebilir; EBS available ve bağlantısızken yetim disk israfı oluşabilir; S3’te boyut ve nesne sayısı sıfırsa boş kova uyarısı üretilebilir. Bu katmanın bilimsel değeri şeffaflıktır: aynı girdi için aynı kural çıktısı tekrarlanabilir.
+
+İkinci katman yapay zekâ destekli derin analizdir. Kaynak ve maliyet verisi JSON olarak birleştirilip Gemini’ye gönderilir. Model kategori, kaynak kimliği, mevcut durum, önerilen eylem, tahmini aylık tasarruf, güven düzeyi ve doğal dil açıklaması içeren yapılandırılmış öneriler üretir. İstem, yanıtın JSON şemasına uymasını hedefleyecek şekilde tasarlanır; böylece öneriler programatik işlenir ve arayüzde kartlar halinde sunulur.
+
+Ön yüz sekiz modülden oluşur: Ana Sayfa, Maliyet Paneli, Kaynak Özeti, Kaynak Listesi, AI Analiz, Sohbet Asistanı, Maliyet Tahmini ve Ayarlar. Türkçe/İngilizce dil seçenekleri ve koyu/açık tema, Streamlit oturum durumunda tutularak tutarlı deneyim sağlar.
+
+Gelecekte analiz katmanına açıklanabilirlik raporları (hangi kural tetiklendi, hangi metrik hangi eşiği aştı) ve politika tabanlı önceliklendirme eklenebilir.
+
+İki katmanlı analizin metodolojik gerekçesi, “açıklanabilirlik ile esneklik” arasında denge kurmaktır: kural katmanı denetlenebilir ve tekrarlanabilirken LLM katmanı bağlamı birleştirip doğal dilde iletişim kurar. Tek başına LLM, kurumsal güven ve uyumluluk ortamında yeterli sayılmayabilir; tek başına kurallar ise bağlamsal önerilerde yetersiz kalabilir. Bu çalışma, iki yaklaşımı aynı artefaktta birleştirerek FinOps’un hem mühendislik hem iletişim ihtiyacına eşzamanlı yanıt vermeyi dener.
+
+
+---
+
+BÖLÜM IV
+
+BULGULAR VE YORUM
+
+Bu bölümde FinOps AI Optimizer sisteminin test ortamında elde edilen sonuçlar, analiz bulguları ve yorumlar sunulmaktadır. Bulgular araştırma amaçlarıyla uyumlu olarak dört alt başlıkta ele alınmaktadır. Nicel sonuçlar yalnız sayısal tablo olarak değil, kurumsal bulut yönetimi pratiği bağlamında yorumlanır; çünkü aynı oran farklı ölçek ve farklı iş yükü profilinde farklı anlamlar taşıyabilir.
+
+
+4.1. Altyapı envanteri ve israf dağılımına ilişkin bulgular
+
+Test ortamı taramalarında toplam 150 kaynak tespit edilmiştir. EC2 tarafında 45 kaynak incelenmiş, 12’sinde israf saptanmış; israf oranı %26,7, tahmini aylık tasarruf 850 $. EBS için 60 kaynak ve 18 israf; oran %30,0, tasarruf 145 $. RDS için 15 kaynak ve 3 israf; oran %20,0, tasarruf 420 $. S3 için 30 kaynak ve 10 israf; oran %33,3, tasarruf 85 $. Genel olarak 43 kaynakta israf görülmüş; bu örneklem için israf oranı %28,7, tahmini toplam aylık tasarruf potansiyeli 1.500 $ olarak özetlenmiştir.
+
+Bulgular, incelenen örneklemde toplam harcamanın yaklaşık üçte birine yakın bir dilimin optimize edilebilir alanlarla ilişkilendirilebileceğini gösterir; bu oran sektör raporlarında sık geçen %30–%40 israf bandıyla uyumludur. En yüksek oran S3’te (%33,3) gözlenmiştir; bu durum yaşam döngüsü kurallarının zayıflığı, uygun olmayan depolama sınıfı ve boş kovalar gibi kalıplarla açıklanabilir. EBS ikinci sıradadır (%30); “sunucu silindi disk kaldı” dinamiği klasik ve maliyeti sessizce süren bir hatadır. Mutlak tasarruf açısından en büyük kalem EC2 (850 $) olup, birim maliyetin yüksekliği nedeniyle doğru boyutlandırmanın toplam etkisinin büyük olabileceğini gösterir.
+
+Bu bulguların geleceğe dönük mesajı şudur: depolama israfı oran olarak yüksek çıkabilir; fakat compute israfı mutlak dolar bazında daha acı verici olabilir. Kurumsal FinOps programlarında iki ekseni birlikte yönetmek gerekir.
+
+Nicel özetin ötesinde, bulguların iç geçerliliği test ortamının yapısına bağlıdır: örneğin S3 kovalarının sayısı ve kullanım örüntüsü farklı olsaydı “en yüksek oran S3’te” sonucu değişebilirdi. Bu nedenle sonuçlar, mutlak bir evren parametresi gibi değil, sistemin tespit ve önceliklendirme mantığının bu örneklemde nasıl davrandığı gibi okunmalıdır. Gelecekte A/B benzeri çok senaryolu testler ve gerçek üretim verisiyle uzun dönem izleme, bulguları güçlendirecektir.
+
+
+4.2. Yapay zekâ önerilerinin teknik doğruluğu
+
+Gemini önerilerinin doğruluğu uzman değerlendirmesiyle ölçülmüştür. Kullanılmayan kaynak tespitinde 18 öneriden 17’si doğru (%94,4); boyutlandırmada 12 öneriden 11’i (%91,7); depolama optimizasyonunda 8 önerinin tamamı (%100); rezervasyonda 5 öneriden 4’ü (%80). Genel ortalama %93,0’dır.
+
+Depolama kategorisindeki yüksek isabet, sinyallerin çoğu zaman kural tabanlı tespitle örtüşmesi ve modelin bu bağlamda daha az belirsizlikle hareket etmesiyle ilişkilendirilebilir. Boyutlandırmadaki tek hata, hafta içi düşük kullanım ile hafta sonu yedekleme yükünün birlikte ele alınmamasından kaynaklanmıştır; bu da mevsimsel/periyodik yüklerin model tarafından her zaman tam yakalanmayabileceğini gösterir. Rezervasyon önerilerinde daha düşük performans beklenen bir durumdur; taahhüt kararları organizasyonel risk ve uzun vadeli talep projeksiyonu gerektirir ve mutlaka insan onayı ister.
+
+Gelecekte doğruluk değerlendirmesini genişletmek için çoklu değerlendirici, körleme ve daha geniş kaynak çeşitliliği önerilir.
+
+Doğruluk ölçümünün sınırları da açıkça konulmalıdır: “doğru” kararı uzmanın mevcut metrikler üzerinden verdiği bir yargıdır; üretimde görülmeyen iş yükü pencereleri veya organizasyonel kısıtlar uzmanın göremediği faktörler olabilir. Ayrıca model sürümü değiştiğinde (Gemini güncellemeleri) aynı girdi için öneri dağılımı kayabilir; bu yüzden tekrarlanabilirlik için model sürümü kaydı tutulması iyi bir yöntemdir.
+
+
+4.3. Maliyet tahmini modülünün performansı
+
+Modül, ayın o ana kadarki harcamadan günlük ortalama çıkararak ay sonuna doğrusal projeksiyon üretir. Günlük ortalama hesabında doğruluk %98,5 raporlanmıştır. İlk 15 günlük veriyle ay sonu sapması %8,2 iken, 25 güne çıkınca %2,1’e düşmektedir. Trend görünümü güncellemesi 2 saniyenin altında tamamlanmaktadır.
+
+Yorum: doğrusal projeksiyon, kampanya trafiği, anomali ve rejim değişimlerinde saptırır; ancak ayın ikinci yarısında stabil tüketim profillerinde pratik bir erken uyarı aracı olarak işlev görür. Gelecekte mevsimsellik ve güven aralıklı tahmin modelleri eklenebilir.
+
+Tahmin modülünün kullanım bağlamı da önemlidir: finansal kesinlik yerine “bütçe görüşmelerinde erken sinyal” rolü daha gerçekçidir. İlk 15 günde yüksek sapma, ay ortasında plan revizyonu ihtiyacını gösterebilir; 25. güne gelindiğinde sapmanın düşmesi, veri birikiminin belirsizliği azalttığını gösterir. Bu davranış, yöneticiye “ne zaman güvenilir” sorusunda pratik bir içgörü sunar.
+
+
+4.4. Kullanıcı deneyimi ve sohbet asistanı analizi
+
+Sohbet asistanı doğal dilde soru sormayı mümkün kılar. Ortalama yanıt süresi 3–5 saniye bandındadır; Türkçe ve İngilizcede benzer başarı gözlenmiştir. Modelin güncel veriyi bağlam olarak kullanması kişiselleştirilmiş yanıtlar üretir; oturum bazlı geçmiş ise süreklilik sağlar. Örnek soruda “en çok maliyet oluşturan kaynaklar” sorusuna envanter ve maliyet verisine dayalı açıklamalar üretildiği görülmüştür.
+
+Belirgin avantaj, teknik panele hâkim olmayan paydaşların çok adımlı filtreleme yapmadan bilgiye ulaşmasıdır. Risk olarak ise model yanlışlıkları ve veri eksikliğinde akıcı ama yanıltıcı yanıt üretimi sayılabilir; bu nedenle kritik kararlarda kaynak verisiyle çapraz kontrol şarttır.
+
+Gelecekte kurumsal kimlik doğrulama, rol tabanlı veri erişimi ve denetim günlükleri ile sohbet modülü operasyonelleştirilebilir.
+
+Kullanıcı deneyimi değerlendirmesi yalnız süreye indirgenmemelidir: yanıtın işe yararlığı, kaynak gösterme ihtiyacı ve hatalı güven oluşturma riski birlikte ele alınmalıdır. Sohbet asistanı, FinOps’un “herkesin anlayacağı dil” hedefini pratikleştirir; ancak kritik kararlarda ham veri ve kural çıktılarıyla çapraz doğrulama, asistanın tamamlayıcısı olarak kalmalıdır. Gelecekte kullanıcı geri bildirimi (beğen/beğenme, düzeltme notu) toplanarak öneri kalitesi sürekli iyileştirilebilir.

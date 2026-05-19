@@ -1,0 +1,96 @@
+2.1.3. Sermaye harcamasından operasyonel gidere geçiş
+
+Bulut bilişimin en belirgin ekonomik etkisi, bilgi teknolojileri harcama yapısını köklü biçimde değiştirmesidir. Geleneksel modelde kurumlar, fiziksel sunucu ve ağ ekipmanı satın almak için büyük miktarlarda peşin sermaye yatırımı yapmak zorundaydı. Bu harcamalar, muhasebe terminolojisinde "sermaye harcaması" olarak sınıflandırılır ve uzun vadeli amortisman süreçlerine tabi tutulurdu.
+
+Bulut bilişim ile birlikte bu yapı, "operasyonel gider" modeline dönüşmüştür. Artık kurumlar fiziksel donanım satın almak yerine, kullandıkları bilişim kaynaklarını aylık hatta saatlik bazda kiralamaktadır. Bu dönüşüm, özellikle başlangıç sermayesi sınırlı olan girişimler için büyük bir avantaj sağlamıştır; ancak aynı zamanda harcama kontrolünü merkeziyetsizleştirerek yeni zorluklar ortaya çıkarmıştır.
+
+Geleneksel modelde bilgi teknolojileri bütçesi merkezi bir birim tarafından onaylanır ve yönetilirken, bulut ortamında herhangi bir geliştiricinin birkaç tıklamayla yeni kaynaklar oluşturabilmesi, harcama yetkisini fiilen mühendislik ekiplerine devretmiştir. Gartner araştırma firmasının 2024 yılı raporuna göre, kurumların yüzde altmış beşi bulut bütçelerini aştığını bildirmiştir (Gartner, 2024). Bu durum, bulut maliyet yönetiminin yalnızca bir finans sorunu olmadığını, aynı zamanda bir kültürel ve organizasyonel dönüşüm gerektirdiğini açıkça ortaya koymaktadır.
+
+
+2.2. FinOps Disiplini
+
+FinOps, "Finance" ve "DevOps" sözcüklerinin birleşiminden türetilmiş olup bulut bilişimin değişken maliyet yapısından maksimum iş değeri elde etmeyi amaçlayan bir operasyonel çerçevedir. FinOps Vakfı tarafından resmileştirilen bu disiplin, bulut harcamalarının yönetimini teknik bir sorunun ötesine taşıyarak organizasyonel bir yetkinlik olarak ele almaktadır (FinOps Foundation, 2025).
+
+2.2.1. FinOps tanımı, prensipleri ve olgunluk modeli
+
+FinOps Vakfı, disiplini şu şekilde tanımlamaktadır: "FinOps, bulut finansal yönetiminde kuruluşların, iş değeri ile bulut harcaması arasında bilinçli ödünleşim kararları alabilmesi için mühendislik, finans, teknoloji ve iş ekiplerinin iş birliği yapmasını sağlayan gelişen bir disiplindir."
+
+Bu disiplinin altı temel prensibi bulunmaktadır. Birincisi, ekiplerin iş birliği yapması gerektiğidir; bulut maliyet yönetimi tek bir departmanın sorumluluğu değil, tüm organizasyonun ortak görevidir. İkincisi, herkesin bulut kullanımı konusunda sahiplik üstlenmesidir; kaynağı oluşturan ekip, o kaynağın maliyetinden de sorumludur. Üçüncüsü, merkezi bir ekibin FinOps pratiklerini yönlendirmesidir. Dördüncüsü, raporlamanın erişilebilir ve zamanında yapılmasıdır. Beşincisi, kararların bulutun iş değerine göre alınmasıdır. Altıncısı, bulutun değişken maliyet modelinin avantaj olarak kullanılmasıdır.
+
+FinOps Vakfı, kurumların bu disiplindeki olgunluğunu üç evrede ele alır. Emekleme evresinde öncelik raporlama ve görünürlüktedir; harcamaların izlenebilir hale gelmesi ve maliyetin iş birimlerine veya ürünlere dağıtılmasına yönelik temel tahsis süreçleri başlar. Yürüme evresinde bu görünürlük, eyleme dökülür: israfın azaltılması, doğru boyutlandırma, rezervasyon veya tasarruf planları gibi optimizasyon uygulamaları devreye girer ve mümkün olduğunda otomasyonla desteklenir. Koşma evresinde ise FinOps, tek seferlik projeler olmaktan çıkar; sürekli iyileştirme kültürü yerleşir, karar döngüleri kısalır ve optimizasyon daha otonom, veri güdümlü bir ritme oturur.
+Bu çalışmada geliştirilen FinOps AI Optimizer sistemi, bu yolculuğun farklı ihtiyaçlarını üst üste bindirir: bir yandan Evre 1'in gerektirdiği görünürlük ve raporlanabilirlik katmanını (envanter ve maliyet verisinin toplanması, yapılandırılmış sunumu) sağlarken, diğer yandan Evre 2'nin özünü oluşturan optimizasyon odaklı, yapay zeka destekli öneri üretimi ile kurumların manuel analiz yükünü azaltmayı hedefler. Böylece sistem, klasik olgunluk basamaklarını "önce sadece izle, sonra iyileştir" diye keskin bir sıraya kilitlemeden, görünürlük ile akıllı öneriyi bir arada sunarak organizasyonların FinOps olgunluk yolculuğunu hızlandırmayı amaçlar; tam Koşma evresindeki sürekli ve yüksek düzeyde otonom kültür ise hâlâ kurumsal süreçler, yönetişim ve insan onayı ile tamamlanacak bir üst basamak olarak kalır.
+
+
+2.2.2. FinOps alanları ve uygulama pratikleri
+
+FinOps Vakfı, disiplini dört temel alan altında yapılandırmıştır. Birinci alan, "Kullanımı ve Maliyeti Anlamak" başlığı altında veri edinimi, maliyet tahsisi ve anomali tespiti gibi pratikleri kapsamaktadır. İkinci alan, "İş Değerini Nicelleştirmek" başlığı altında bütçeleme, tahminleme ve birim ekonomisi hesaplamalarını içermektedir. Üçüncü alan, "Kullanımı ve Maliyeti Optimize Etmek" başlığı altında boyutlandırma, atıl kaynak tespiti ve indirimli fiyatlandırma yönetimi konularını ele almaktadır. Dördüncü alan ise "FinOps Pratiğini Yönetmek" başlığı altında kültürel değişim, eğitim ve yönetişim süreçlerini kapsamaktadır (FinOps Foundation, 2025).
+
+Bu çalışmada geliştirilen sistem, özellikle birinci ve üçüncü alanlarla doğrudan ilişkilidir. Sistem, maliyet ve kullanım verilerini otomatik olarak toplayıp görselleştirerek birinci alanın gereksinimlerini karşılarken, yapay zeka destekli optimizasyon önerileriyle üçüncü alanın pratiklerini otonom hale getirmektedir.
+
+
+2.2.3. FinOps araç ve platformları
+
+Piyasada kurumların bulut maliyetini görünür kılmasına, tahsis etmesine ve azaltmasına yardımcı olan çok sayıda FinOps aracı ve platformu bulunmaktadır. Bunlar tek bir sağlayıcıya kilitlenmiş çözümlerden çoklu bulut yönetimine uzanan geniş bir yelpazede yer alır. AWS Cost Explorer, yalnızca AWS ortamında çalışır ve temelde maliyet raporlama ile filtreleme sunar; yapay zekâ desteği açısından sınırlı kalır. CloudHealth ve Apptio Cloudability gibi platformlar AWS, Azure ve GCP gibi büyük bulutları kapsayarak merkezi görünürlük, optimizasyon ve maliyet tahsisi ile bütçeleme gibi kurumsal FinOps ihtiyaçlarını hedefler; optimizasyon tarafında ise ağırlık genellikle önceden tanımlanmış kurallara dayanır. Spot.io, yine çoklu bulut desteğiyle özellikle kaynakların daha verimli kullanımına ve otonom yönetimine odaklanır ve makine öğrenimi tabanlı yaklaşımlarla öne çıkar. Kubecost, Kubernetes küme ortamlarında konteyner kaynaklarının maliyetini izlemek için uzmanlaşmıştır; yapay zekâ entegrasyonu sınırlıdır. Bu çalışmada geliştirilen FinOps AI Optimizer ise şu an için AWS odaklıdır ve maliyet analizi ile birlikte büyük dil modeli destekli tasarruf önerileri ve doğal dilde soru-cevap (sohbet botu) sunarak kullanıcıların teknik raporlar yerine bağlamlı öneri ve açıklama almasını amaçlar.
+Özetle, tabloda yer alan çözümlerin çoğu görünürlük, tahsis ve kural tabanlı optimizasyon ekseninde konumlanmaktadır. Büyük dil modeli ile hem yapılandırılmış öneri üretimi hem de doğal dilde etkileşim sağlayan bir sistem, mevcut ekosistemde nispeten seyrek bir kombinasyon olduğundan bu çalışmanın özgün katkısı burada toplanmaktadır.
+
+
+
+2.3. Bulut İsrafının Boyutları
+
+Bulut israfı, hiçbir iş değeri üretmeyen ancak maliyet oluşturmaya devam eden bulut kaynaklarının toplamını ifade etmektedir. Bu olgu, teknik, ekonomik ve çevresel olmak üzere üç boyutta incelenebilir.
+
+2.3.1. Teknik nedenler ve kaynak türlerine göre israf
+Bulut israfının teknik kökleri birkaç ana başlıkta toplanabilir. En sık rastlananları, oluşturulup ya hiç kullanılmayan ya da artık gerekmesine rağmen kapatılmayan atıl kaynaklardır. AWS tarafında bu tablo, farklı kaynak türlerinde tekrar eden senaryolarla kendini gösterir.
+EC2 örneğinde israf genellikle iki yüzden gelir: test veya geliştirme ortamlarında durmuş olsa bile faturalandırın veya gereksiz yere açık tutulan sunucular (özellikle "kapatılmayan test ortamı" kalıbı) ve gerçek yükün çok altında kalan kullanım profiline rağmen seçilen aşırı büyük örnek tipleri. Birincisi büyük ölçüde örnek durumunun izlenmesiyle, ikincisi ise CPU ve bellek kullanımının zaman içinde analiz edilmesiyle ortaya konur.
+EBS tarafında sık görülen durum, sanal makine silindikten sonra ortamda kalan bağlanmamış disk birimleridir; kaynak ile birim arasındaki bağın kopmuş olması faturalanmayı durdurmaz. Bir diğer yaygın kayıp, uzun süre saklanan ve artık ihtiyaç duyulmayan eski anlık görüntülerin birikmesidir; burada tipik sebep yaşam döngüsü veya otomatik silme politikalarının eksik veya gevşek olmasıdır. Tespit, birimlerin bağlantı durumunun sorgulanması ile yaş ve boyutun birlikte değerlendirilmesine dayanır.
+S3 için tipik israf, verinin erişim profiline uygun olmayan depolama sınıfında uzun süre tutulmasıdır; nesnelerin sık erişilenden arşive doğru otomatik geçirilmemesi, yaşam döngüsü kurallarının zayıflığından kaynaklanır. Burada erişim sıklığı ve nesne yaşı gibi sinyaller anlamlıdır.
+RDS tarafında ise çoğu zaman aşırı boyutlandırılmış veritabanı örnekleri (üretim öncesi yük testi veya kapasite planlamasının yetersizliği sonucu seçilen büyük sınıflar) gereksiz maliyet üretir; performans ve kullanım metrikleri bu sapmayı göstermede temel araçtır.
+Bu teknik israf biçimlerinin ortak yanı, AWS API'leri üzerinden kaynak durumu, bağlantı bilgisi ve kullanım metrikleri gibi verilerin programatik olarak sorgulanabilir olması ve böylece hem kural tabanlı hem de (ham bulgular üzerinde) yapay zekâ destekli yorum katmanlarıyla desteklenebilmesidir. Bu çalışmada geliştirilen sistem de bu veri yollarını kullanarak tespit ve öneri süreçlerini kurgulamaktadır.
+
+
+2.3.2. Ekonomik boyut
+
+Bulut israfının ekonomik boyutu, sektördeki en kapsamlı araştırmalardan biri olan Flexera'nın yıllık Bulut Durumu Raporu ile ortaya konmaktadır. 2025 yılı raporuna göre, işletmeler bulut harcamalarının ortalama yüzde otuz beşinin israf olduğunu tahmin etmektedir. Bu oran, kurumların yıllık bulut bütçelerinden milyarlarca dolarlık bir kaybı temsil etmektedir (Flexera, 2025).
+
+Harness firmasının 2025 yılı analizine göre, yalnızca kurumsal düzeydeki işletmelerin bulut israfı 44,5 milyar doları bulmaktadır. Bu rakam, birçok ülkenin yıllık bilgi teknolojileri bütçesini aşan bir büyüklüktedir. Daha da dikkat çekici olan, bu israfın büyük bölümünün nispeten basit teknik müdahalelerle önlenebilir nitelikte olmasıdır (Harness, 2025).
+
+Datadog firmasının 2024 yılı Bulut Maliyet Durumu Raporu, GPU sunucularına olan talebin yüzde kırk arttığını ortaya koyarak, yapay zeka iş yüklerinin yeni ve yüksek maliyetli bir harcama kalemi oluşturduğuna dikkat çekmektedir. Bu bulgu, maliyet optimizasyonunun yalnızca geleneksel bilişim kaynakları için değil, yapay zeka altyapısı için de kritik önem taşıdığını göstermektedir (Datadog, 2024).
+
+2.3.3. Çevresel boyut ve Green Ops yaklaşımı
+
+Bulut israfının çevresel boyutu, son yıllarda artan farkındalıkla birlikte önemli bir tartışma konusu haline gelmiştir. Boşta çalışan her sanal sunucu, fiziksel bir veri merkezinde elektrik enerjisi tüketmeye devam etmekte ve dolaylı olarak karbon emisyonuna katkıda bulunmaktadır.
+
+Uluslararası Enerji Ajansının verilerine göre, küresel veri merkezleri dünya elektrik tüketiminin yaklaşık yüzde iki ila üçünü oluşturmaktadır ve bu oranın yapay zeka iş yüklerinin artmasıyla birlikte yükselmesi beklenmektedir (IEA, 2024). Bulut israfının azaltılması, doğrudan enerji tasarrufu ve dolayısıyla karbon emisyonu düşüşü anlamına gelmektedir.
+
+Bu bağlamda ortaya çıkan "Green Ops" yaklaşımı, maliyet optimizasyonunun aynı zamanda bir sürdürülebilirlik hamlesi olduğunu savunmaktadır. Atıl kaynakların kapatılması, doğru boyutlandırma yapılması ve verimli depolama sınıflarının kullanılması hem finansal hem de çevresel tasarruf sağlamaktadır. Bu çalışmada geliştirilen sistem, her bir optimizasyon önerisinin dolaylı çevresel etkisini de hesaba katarak bütünsel bir yaklaşım sunmaktadır.
+
+
+2.4. Yapay Zeka ve Büyük Dil Modellerinin Bulut Yönetimindeki Rolü
+
+Yapay zeka teknolojileri, bulut altyapı yönetiminde giderek artan bir rol üstlenmektedir. Geleneksel izleme ve raporlama araçlarının ötesine geçen yapay zeka destekli sistemler, büyük veri setlerinden anlam çıkarma, örüntü tanıma ve proaktif karar destek yetenekleri sunmaktadır.
+
+2.4.1. Geleneksel izleme araçlarından AI destekli sistemlere
+
+Bulut yönetiminde kullanılan araçlar tarihsel süreç içinde üç nesil olarak sınıflandırılabilir. Birinci nesil araçlar, AWS CloudWatch ve Azure Monitor gibi metrik toplama ve alarm oluşturma işlevleri sunan temel izleme platformlarıdır. Bu araçlar statik eşik değerlerine dayanır ve reaktif bir yaklaşım sergiler.
+
+İkinci nesil araçlar, Datadog, New Relic ve Dynatrace gibi uygulama performans yönetimi platformlarıdır. Bu araçlar daha gelişmiş görselleştirme, korelasyon analizi ve basit anomali tespiti yetenekleri sunmaktadır.
+
+Üçüncü nesil araçlar ise yapay zeka ve makine öğrenimi algoritmalarını kullanarak tahminleyici analitik, otomatik kök neden analizi ve proaktif optimizasyon önerileri sunan platformlardır. Bu çalışmada geliştirilen FinOps AI Optimizer sistemi, Büyük Dil Modeli entegrasyonu ile üçüncü neslin ötesine geçerek doğal dilde etkileşim ve bağlamsal akıl yürütme yetenekleri sunmaktadır.
+
+2.4.2. LLM tabanlı maliyet analizi uygulamaları
+
+Büyük Dil Modelleri, bulut maliyet analizinde birkaç benzersiz avantaj sağlamaktadır. İlk olarak, karmaşık teknik verileri insan tarafından anlaşılabilir doğal dile çevirebilmektedir. Bir JSON formatındaki maliyet raporunu alan LLM, "Bu ay S3 depolama maliyetiniz geçen aya göre yüzde kırk arttı; bunun ana nedeni eu-west-1 bölgesindeki data-lake bucket'ının boyutunun iki katına çıkmasıdır" gibi bağlamsal bir özet üretebilmektedir.
+
+İkinci olarak, LLM'ler birden fazla veri kaynağını sentezleyerek bütünsel öneriler üretebilmektedir. Geleneksel araçlar genellikle tek bir metriğe odaklanırken, LLM bir kaynağın hem kullanım düzeyini, hem maliyet trendini, hem de alternatif konfigürasyon seçeneklerini aynı anda değerlendirerek daha kapsamlı bir analiz sunabilmektedir.
+
+Üçüncü olarak, doğal dil arayüzü sayesinde teknik uzmanlığa sahip olmayan finans ekipleri ve üst düzey yöneticiler de bulut maliyetleri hakkında doğrudan sorgu yapabilmektedir. Bu durum, FinOps'un "herkesin bulut kullanımında sahiplik üstlenmesi" prensibinin pratikte uygulanabilirliğini artırmaktadır.
+
+Google'ın Gemini modeli, yapılandırılmış çıktı üretme yeteneği ile bu alanda öne çıkmaktadır. Model, istemciye önceden tanımlanmış bir JSON şeması gönderilebilmekte ve yanıtını bu şemaya uygun biçimde döndürebilmektedir (Google AI, 2025). Bu yetenek, yapay zeka tarafından üretilen önerilerin programatik olarak işlenebilmesini, veritabanında saklanabilmesini ve kullanıcı arayüzünde yapılandırılmış kartlar halinde sunulabilmesini mümkün kılmaktadır.
+
+2.4.3. Ajanik yapay zeka ve otonom optimizasyon
+
+Yapay zeka ajanları, yalnızca öneri sunmakla kalmayıp belirlenen sınırlar dahilinde otonom eylemler gerçekleştirebilen yazılım varlıklarıdır. Bulut yönetimi bağlamında bir yapay zeka ajanı, tespit ettiği atıl kaynağı doğrudan kapatabilir, boyutlandırma değişikliğini uygulayabilir veya depolama sınıfı geçişini tetikleyebilir (IBM, 2025).
+
+Ancak bu otonom yetkinlik, özellikle üretim ortamlarında ciddi riskler taşımaktadır. Yapay zekanın hatalı bir değerlendirme sonucunda kritik bir sunucuyu kapatması veya yanlış bir boyutlandırma uygulaması, telafisi güç kesintilere ve veri kayıplarına yol açabilir. Bu nedenle günümüz akademik literatürü, "İnsan Denetimli Yapay Zeka" yaklaşımını en güvenli model olarak öne çıkarmaktadır (ResearchGate, 2024).
+
+Bu çalışmada geliştirilen sistem de bu felsefeyi benimsemektedir. FinOps AI Optimizer, tespit ve öneri aşamalarında yapay zekayı etkin biçimde kullanırken, uygulama kararını tamamen insan onayına bırakmaktadır. Bu tasarım tercihi, güvenlik ile verimlilik arasında dengeli bir yaklaşım sunmaktadır.
