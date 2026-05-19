@@ -45,3 +45,18 @@ backend/alembic/versions/__pycache__/
 htmlcov/
 .coverage
 .coverage.*
+
+# Tez / ödev dokümanları (kod çalıştırmak için gerekmez; repoda tutulmaz)
+donem_projesi.md
+donem_projesi.docx
+odev.txt
+odev_*.txt
+odev_*.docx
+bolum*_*.txt
+_wordcount_*.txt
+_apa7_full_revise.py
+_fix_odev.py
+implementation_tasks.md
+pizza_as_a_service_*
+sunum_rakam_dayanaklari_ve_notlar.md
+sunum_rakam_dayanaklari_ve_notlar.pdf
