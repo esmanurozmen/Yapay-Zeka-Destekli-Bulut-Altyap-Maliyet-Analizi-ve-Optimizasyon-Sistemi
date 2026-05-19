@@ -17,3 +17,7 @@ Akademik proje kapsamında geliştirilmiş bileşenler: **FastAPI** arka uç, **
 ## Lisans / kullanım
 
 Tez/dönem projesi amaçlıdır; ticari kullanım için ek izin gerekebilir.
+
+## Repo
+
+Uzak adres: `https://github.com/esmanurozmen/Yapay-Zeka-Destekli-Bulut-Altyap-Maliyet-Analizi-ve-Optimizasyon-Sistemi`
